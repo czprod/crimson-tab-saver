@@ -1,0 +1,16 @@
+{
+    "manifest_version": 3,
+    "name": "Crimson Tab Saver",
+    "description": "Save and manage browser tabs/bookmarks grouped by domain.",
+    "version": "0.1.0",
+
+    "permissions": [
+        "tabs",
+        "storage"
+    ],
+
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Crimson Tab Saver"
+    }
+}

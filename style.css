@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Oxanium:wght@200..800&display=swap');
+
+:root {
+    --accent: #dc143c;
+    --accent-dark: #900020;
+    --accent-light: #ff99aa;
+    --accent-glow: rgba(220, 20, 60, 0.4);
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-light: rgba(255, 255, 255, 0.04);
+    --background: #090909;
+    --text: #eeeeee;
+    --muted: #bbbbbb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.hidden {
+    display: none;
+}
+
+.visible {
+    display: flex;
+}
+
+.selected {
+    background: rgba(220, 20, 60, 0.15);
+}
+
+body {
+    font-family: "Oxanium", Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+    font-size: 14px;
+    color: var(--text);
+    background: radial-gradient(circle at top left, rgba(180, 0, 40, 0.20), transparent 40%), var(--background);
+}
+
+#container {
+    width: 50%;
+    min-width: 600px;
+    max-width: 50vw;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Orbitron", Arial, sans-serif;
+    font-size: 22px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+input,
+select,
+button {
+    font-family: "Oxanium", Arial, sans-serif;
+}
+
+input,
+select {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 50, 80, 0.25);
+    border-radius: 8px;
+    color: white;
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+input {
+    width: 350px;
+}
+
+details {
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--glass), rgba(180, 0, 40, 0.08));
+    border: 1px solid rgba(255, 50, 80, 0.18);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+}
+
+summary {
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+ul {
+    margin-top: 6px;
+    margin-bottom: 4px;
+}
+
+li {
+    margin: 3px;
+    padding: 4px;
+    font-size: 13px;
+    border-radius: 6px;
+    background: var(--glass-light);
+}
+
+li:hover {
+    background: rgba(220, 20, 60, 0.12);
+}
+
+a {
+    color: #ff5577;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent-light);
+}
+
+button {
+    margin-left: 10px;
+    padding: 5px 10px;
+    font-size: 11px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 80, 100, 0.35);
+    background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+button:hover {
+    box-shadow: 0 5px 12px var(--accent-glow);
+    filter: brightness(1.25);
+    transform: translateY(-1px);
+}
+
+#toolbar {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+#toolbar label {
+    font-weight: bold;
+}
+
+#selectionCount {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.domainCheckbox,
+.tabCheckbox {
+    margin-right: 8px;
+}
+
+#backupModal,
+#collectionModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#backupWindow,
+#collectionWindow {
+    width: 420px;
+    padding: 25px;
+    background: linear-gradient(145deg, rgba(70, 10, 20, 0.95), rgba(20, 10, 15, 0.95));
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#backupWindow h2 {
+    margin-top: 0;
+    color: #ffcccc;
+}
+
+#backupWindow label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#backupWindow input[type="radio"],
+#backupWindow input[type="checkbox"],
+#tabs summary input[type="checkbox"],
+#tabs li input[type="checkbox"] {
+    margin: 0;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+}
+
+#backupInfo {
+    color: #cccccc;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+#backupButtons,
+#collectionButtons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+#backupButtons button {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+#confirmImport {
+    background: linear-gradient(135deg, #8b0000, #d00000);
+    color: white;
+}
+
+#cancelImport {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+#tabs {
+    width: 50vw;
+    min-width: 600px;
+    max-width: 900px;
+    overflow-x: auto;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+#tabs summary {
+    font-family: "Orbitron", Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    list-style: none;
+}
+
+#tabs summary::-webkit-details-marker {
+    display: none;
+}
+
+#tabs summary::before {
+    content: ">";
+    display: inline-block;
+    width: 16px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ff4444;
+    transition: transform 0.2s ease;
+}
+
+#tabs summary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+#tabs details[open]>summary::before {
+    transform: rotate(90deg);
+}
+
+#tabs summary button {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+#tabs li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    margin: 8px 0;
+}
+
+#tabs li a {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#tabs li button {
+    flex: 0 0 auto;
+}
+
+#collectionWindow input {
+    width: 100%;
+    margin-top: 10px;
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Domain Tab Saver</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 220px;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at top,
+                    rgba(150, 50, 255, 0.35),
+                    transparent 60%),
+                #090909;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border:
+                1px solid rgba(255, 255, 255, 0.15);
+            background:
+                linear-gradient(135deg,
+                    rgba(150, 50, 255, 0.8),
+                    rgba(0, 150, 255, 0.8));
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.45);
+            transition:
+                transform 0.15s,
+                box-shadow 0.15s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 10px 25px rgba(120, 80, 255, 0.6);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <button id="save"> Save Tabs </button>
+    <button id="openManager"> Open Manager </button>
+    <script src="popup.js"></script>
+</body>
+
+</html>
