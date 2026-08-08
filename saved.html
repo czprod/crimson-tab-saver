@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -10,55 +10,92 @@
 
 <body>
     <div id="container">
-        <h1>Crimson Tab Saver</h1>
-        <div id="toolbar">
-            <label>
-                <input type="checkbox" id="selectAll"> Select All </label>
-            <button id="copySelected"> Copy Selected URLs </button>
-            <button id="deleteSelected"> Delete Selected </button>
-            <button id="exportBackup"> Export Backup </button>
-            <button id="importBackup"> Import Backup </button>
-            <span id="selectionCount"> 0 selected </span>
-        </div>
-        <input id="search" placeholder="Search tabs...">
-        <select id="sort">
-            <option value="az">A-Z</option>
-            <option value="newest">Newest saved first</option>
-        </select>
-        <button id="domainsView"> Domains </button>
-        <button id="collectionsView"> Collections </button>
-        <button id="addToCollection"> Add to Collection </button>
-        <div id="tabs"></div>
+        <header id="header">
+            <div id="titleBlock">
+                <h1>Crimson Tab Saver</h1>
+                <p>Save, organize and manage your browser tabs.</p>
+            </div>
+        </header>
+        <main>
+            <section id="toolbar">
+                <div class="toolbarGroup toolbarSelection">
+                    <label class="controlLabel">
+                        <input type="checkbox" id="selectAll">
+                        <span>Select All</span>
+                    </label>
+                    <span id="selectionCount">0 selected</span>
+                </div>
+                <div class="toolbarGroup toolbarActions">
+                    <button id="copySelected">Copy Selected URLs</button>
+                    <button id="deleteSelected">Delete Selected</button>
+                    <button id="addToCollection">Add to Collection</button>
+                </div>
+                <div class="toolbarGroup toolbarBackup">
+                    <button id="exportBackup">Export Backup</button>
+                    <button id="importBackup">Import Backup</button>
+                </div>
+            </section>
+            <section id="controls">
+                <div id="searchContainer">
+                    <label for="search">Search</label>
+                    <input id="search" type="search" placeholder="Search tabs..." autocomplete="off">
+                </div>
+                <div id="sortContainer">
+                    <label for="sort">Sort</label>
+                    <select id="sort">
+                        <option value="az">A-Z</option>
+                        <option value="newest">Newest saved first</option>
+                    </select>
+                </div>
+                <div id="viewControls">
+                    <button id="domainsView">Domains</button>
+                    <button id="collectionsView">Collections</button>
+                </div>
+            </section>
+            <section id="tabs"></section>
+        </main>
     </div>
     <input type="file" id="backupFile" accept=".json,.xml,.csv,.txt" hidden>
     <div id="backupModal">
         <div id="backupWindow">
-            <h2> Import Backup </h2>
-            <p id="backupInfo"> No file selected. </p>
-            <label>
-                <input type="radio" name="importMode" value="replace"> Replace existing bookmarks </label>
-            <br>
-            <label>
-                <input type="radio" name="importMode" value="merge" checked> Merge with existing bookmarks </label>
-            <br><br>
-            <label>
-                <input type="checkbox" id="createBackupBeforeImport" checked> Create backup before replacing </label>
+            <div class="modalHeader">
+                <h2>Import Backup</h2>
+                <button type="button" class="modalClose" id="cancelImport" aria-label="Close"> × </button>
+            </div>
+            <p id="backupInfo">No file selected.</p>
+            <div class="modalOptions">
+                <label>
+                    <input type="radio" name="importMode" value="replace">
+                    <span>Replace existing bookmarks</span>
+                </label>
+                <label>
+                    <input type="radio" name="importMode" value="merge" checked>
+                    <span>Merge with existing bookmarks</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="createBackupBeforeImport" checked>
+                    <span>Create backup before replacing</span>
+                </label>
+            </div>
             <div id="backupButtons">
-                <button id="cancelImport"> Cancel </button>
-                <button id="confirmImport"> Import </button>
+                <button id="confirmImport">Import</button>
             </div>
         </div>
     </div>
     <div id="collectionModal">
         <div id="collectionWindow">
-            <h2> Add to Collection </h2>
-            <p> Selected URLs: <span id="collectionCount"> 0 </span>
+            <div class="modalHeader">
+                <h2>Add to Collection</h2>
+                <button type="button" class="modalClose" id="cancelCollection" aria-label="Close"> × </button>
+            </div>
+            <p> Selected URLs: <strong id="collectionCount">0</strong>
             </p>
-            <label> Collection name </label>
-            <input id="collectionName" placeholder="Example: POE2 Guides">
+            <div id="collectionForm">
+                <label for="collectionName"> Collection name </label>
+                <input id="collectionName" type="text" placeholder="Example: POE2 Guides" autocomplete="off">
+            </div>
             <div id="collectionButtons">
-                <button id="cancelCollection"> Cancel </button>
-                <button id="saveCollection"> Save </button>
+                <button id="saveCollection">Save</button>
             </div>
         </div>
     </div>
